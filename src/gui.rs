@@ -611,12 +611,18 @@ impl eframe::App for App {
 }
 
 pub fn main() -> std::process::ExitCode {
+    // Window/Dock icon, so the GUI has its icon even when started from a terminal
+    // rather than from the .app bundle.
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("LDAPS Tester")
+        .with_inner_size([1150.0, 800.0])
+        .with_min_inner_size([820.0, 520.0])
+        .with_drag_and_drop(true);
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-512.png")) {
+        viewport = viewport.with_icon(icon);
+    }
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_title("LDAPS Tester")
-            .with_inner_size([1150.0, 800.0])
-            .with_min_inner_size([820.0, 520.0])
-            .with_drag_and_drop(true),
+        viewport,
         ..Default::default()
     };
     match eframe::run_native(

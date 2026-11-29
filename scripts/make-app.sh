@@ -25,6 +25,7 @@ VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/ldaps-tester"
+cp assets/LDAPS-Tester.icns "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -35,6 +36,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleDisplayName</key>        <string>LDAPS Tester</string>
   <key>CFBundleIdentifier</key>         <string>local.ldaps-tester</string>
   <key>CFBundleExecutable</key>         <string>ldaps-tester</string>
+  <key>CFBundleIconFile</key>           <string>AppIcon</string>
   <key>CFBundlePackageType</key>        <string>APPL</string>
   <key>CFBundleShortVersionString</key> <string>${VERSION}</string>
   <key>CFBundleVersion</key>            <string>${VERSION}</string>
