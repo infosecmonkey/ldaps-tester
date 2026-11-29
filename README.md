@@ -28,6 +28,14 @@ To build a double-clickable macOS app at `dist/LDAPS Tester.app`, which you can 
 ./scripts/make-app.sh
 ```
 
+If both Rust macOS targets are installed (`rustup target add aarch64-apple-darwin x86_64-apple-darwin`), the app is a universal binary that runs on Apple Silicon and Intel Macs.
+
+Ready-built app bundles are on the [Releases](https://github.com/infosecmonkey/ldaps-tester/releases) page. They are signed ad hoc, not notarized, so the first time you open one macOS will refuse. Right-click the app and choose **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/LDAPS Tester.app"
+```
+
 ## GUI or CLI
 
 It's one binary:

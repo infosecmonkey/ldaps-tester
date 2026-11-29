@@ -4,13 +4,27 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-cargo build --release
+# Universal binary (Apple Silicon + Intel) when both targets are installed:
+#   rustup target add aarch64-apple-darwin x86_64-apple-darwin
+BIN=target/release/ldaps-tester
+if rustup target list --installed 2>/dev/null | grep -q x86_64-apple-darwin &&
+   rustup target list --installed 2>/dev/null | grep -q aarch64-apple-darwin; then
+    cargo build --release --target aarch64-apple-darwin
+    cargo build --release --target x86_64-apple-darwin
+    mkdir -p target/universal
+    lipo -create -output target/universal/ldaps-tester \
+        target/aarch64-apple-darwin/release/ldaps-tester \
+        target/x86_64-apple-darwin/release/ldaps-tester
+    BIN=target/universal/ldaps-tester
+else
+    cargo build --release
+fi
 
 APP="dist/LDAPS Tester.app"
 VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp target/release/ldaps-tester "$APP/Contents/MacOS/ldaps-tester"
+cp "$BIN" "$APP/Contents/MacOS/ldaps-tester"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
