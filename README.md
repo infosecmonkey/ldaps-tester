@@ -52,6 +52,8 @@ In the GUI, fill in the form on the left and click **Run test** (or press ⌘ + 
 
 ## CLI usage
 
+**Full reference: [docs/CLI.md](docs/CLI.md).** It covers every option with its default, password handling, sample output, exit codes, scripting examples, troubleshooting by error message, and LDAP/AD error codes.
+
 ```bash
 # LDAPS to a domain controller, trusting the enterprise root CA, binding with a UPN
 ldaps-tester -H dc01.corp.local -c corp-root-ca.cer -D svc_ldap@corp.local
@@ -81,10 +83,17 @@ If you leave out the password, the tool asks for it without echoing it. You can 
 | `--tls-name NAME` | Name to check the certificate against, also sent as SNI |
 | `-k, --insecure` | Accept any certificate, but still report what would have failed |
 | `-D, --bind-dn` | Bind DN or UPN. Leave it out for an anonymous bind |
-| `-w, --password` | Bind password |
+| `-w, --password` | Bind password. Environment variable: `LDAP_BIND_PASSWORD`. Asked for if missing |
+| `--allow-empty-password` | Send a DN with an empty password (refused by default, see Notes) |
 | `--whoami` | Run WhoAmI after the bind |
-| `-b, --base`, `-f, --filter`, `--scope`, `-a, --attrs`, `--limit` | Test search |
+| `-b, --base DN` | Run a test search under this base |
+| `-f, --filter` | Search filter. Default is `(objectClass=*)` |
+| `--scope base\|one\|sub` | Search scope. Default is `sub` |
+| `-a, --attrs` | Attributes to return, comma separated. Default is all |
+| `--limit N` | Maximum entries returned. Default is 5 |
 | `-t, --timeout` | Seconds allowed for the connection and for each operation. Default is 10 |
+
+Exit codes: `0` success, `1` test failed, `2` invalid command line.
 
 ## Which certificate should I load?
 
